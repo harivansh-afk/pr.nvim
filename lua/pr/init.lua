@@ -116,7 +116,8 @@ function M.merge()
         format_item = function(choice) return choice.style .. suffixes[choice.mode] end,
       }, function(choice)
         if not choice then return end
-        local message = ("#%d %s"):format(pr.number, choice.mode == "auto" and "merges when its checks pass" or "merged")
+        local outcome = choice.mode == "auto" and "merges when its checks pass" or "merged"
+        local message = ("#%d %s"):format(pr.number, outcome)
         forge.merge(root, pr, choice.style, choice.mode, report(message, settle(pr)))
       end)
     end)
