@@ -104,19 +104,21 @@ end
 function M.merge()
   subject(function(root, pr)
     forge.merge_styles(root, function(styles)
+      local suffixes = { now = "", auto = " when checks pass", admin = " as admin" }
       local choices = {}
-      for _, auto in ipairs { false, true } do
+      for _, mode in ipairs { "now", "auto", "admin" } do
         for _, style in ipairs(styles) do
-          choices[#choices + 1] = { style = style, auto = auto }
+          choices[#choices + 1] = { style = style, mode = mode }
         end
       end
       vim.ui.select(choices, {
         prompt = ("Merge #%d %s"):format(pr.number, pr.title),
-        format_item = function(choice) return choice.style .. (choice.auto and " when checks pass" or "") end,
+        format_item = function(choice) return choice.style .. suffixes[choice.mode] end,
       }, function(choice)
         if not choice then return end
-        local message = ("#%d %s"):format(pr.number, choice.auto and "merges when its checks pass" or "merged")
-        forge.merge(root, pr, choice.style, choice.auto, report(message, settle(pr)))
+        local outcome = choice.mode == "auto" and "merges when its checks pass" or "merged"
+        local message = ("#%d %s"):format(pr.number, outcome)
+        forge.merge(root, pr, choice.style, choice.mode, report(message, settle(pr)))
       end)
     end)
   end)

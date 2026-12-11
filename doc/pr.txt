@@ -23,7 +23,8 @@ COMMANDS                                                         *pr-commands*
 :PR marks prev          Review the previous one.
 :PR draft               Switch between draft and ready.
 :PR merge               Merge. |vim.ui.select()| offers the styles the
-                        repository allows, each also as "when checks pass".
+                        repository allows, each also as "when checks pass"
+                        and as "as admin", which bypasses branch protection.
 :PR close               Close without merging, after |confirm()|.
 :PR checkout            Check the branch out in your working tree. A local
                         branch with commits the pull request lacks is kept.

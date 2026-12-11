@@ -296,7 +296,14 @@ vim.cmd "PR merge"
 wait(function() return called "pulls/7/merge" end)
 check(
   "merge offers the allowed styles",
-  vim.deep_equal(picked, { "squash", "rebase", "squash when checks pass", "rebase when checks pass" }),
+  vim.deep_equal(picked, {
+    "squash",
+    "rebase",
+    "squash when checks pass",
+    "rebase when checks pass",
+    "squash as admin",
+    "rebase as admin",
+  }),
   picked
 )
 check(

@@ -470,14 +470,15 @@ function M.merge_styles(root, cb)
   end)
 end
 
-function M.merge(root, pr, style, auto, cb)
+function M.merge(root, pr, style, mode, cb)
   local cmd
   if github(root) then
     cmd = { "gh", "pr", "merge", tostring(pr.number), "--" .. style }
-    if auto then cmd[#cmd + 1] = "--auto" end
+    if mode ~= "now" then cmd[#cmd + 1] = "--" .. mode end
   else
     cmd = api(root, ("pulls/%d/merge"):format(pr.number), "-X", "POST", "-f", "Do=" .. style)
-    if auto then vim.list_extend(cmd, { "-F", "merge_when_checks_succeed=true" }) end
+    local flags = { auto = "merge_when_checks_succeed=true", admin = "force_merge=true" }
+    if flags[mode] then vim.list_extend(cmd, { "-F", flags[mode] }) end
   end
   run(root, cmd, cb)
 end
